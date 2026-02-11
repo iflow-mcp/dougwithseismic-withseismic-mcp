@@ -111,7 +111,7 @@ export class Registry {
     }
 
     try {
-      console.log("🔄 Initializing registry with server");
+      console.error("🔄 Initializing registry with server");
       this.status = RegistryStatus.INITIALIZING;
       this.server = server;
 
@@ -120,7 +120,7 @@ export class Registry {
       this.promptRepository.registerWithServer(server);
 
       this.status = RegistryStatus.READY;
-      console.log("✅ Registry initialized successfully");
+      console.error("✅ Registry initialized successfully");
 
       // Log registration summary
       this.logRegistrationSummary();
@@ -144,13 +144,13 @@ export class Registry {
     }
 
     const isPostInitialization = this.status === RegistryStatus.READY;
-    console.log(
+    console.error(
       `🔧 Registering tool${isPostInitialization ? " (post-initialization)" : ""}: ${tool.getName()}`,
     );
 
     // This cast is safe because the repository accepts any tool type
     (this.toolRepository as ToolRepository<TInput, TOutput>).register(tool);
-    console.log(`✅ Tool ${tool.getName()} registered successfully`);
+    console.error(`✅ Tool ${tool.getName()} registered successfully`);
   }
 
   /**
@@ -163,13 +163,13 @@ export class Registry {
     }
 
     const isPostInitialization = this.status === RegistryStatus.READY;
-    console.log(
+    console.error(
       `💭 Registering prompt${isPostInitialization ? " (post-initialization)" : ""}: ${prompt.getName()}`,
     );
 
     // This cast is safe because the repository accepts any prompt type
     (this.promptRepository as PromptRepository<TArgs>).register(prompt);
-    console.log(`✅ Prompt ${prompt.getName()} registered successfully`);
+    console.error(`✅ Prompt ${prompt.getName()} registered successfully`);
   }
 
   /**
@@ -180,9 +180,9 @@ export class Registry {
       throw new Error("Cannot unregister tool: Registry is in error state");
     }
 
-    console.log(`🔧 Unregistering tool: ${name}`);
+    console.error(`🔧 Unregistering tool: ${name}`);
     this.toolRepository.unregister(name);
-    console.log(`✅ Tool ${name} unregistered successfully`);
+    console.error(`✅ Tool ${name} unregistered successfully`);
   }
 
   /**
@@ -193,9 +193,9 @@ export class Registry {
       throw new Error("Cannot unregister prompt: Registry is in error state");
     }
 
-    console.log(`💭 Unregistering prompt: ${name}`);
+    console.error(`💭 Unregistering prompt: ${name}`);
     this.promptRepository.unregister(name);
-    console.log(`✅ Prompt ${name} unregistered successfully`);
+    console.error(`✅ Prompt ${name} unregistered successfully`);
   }
 
   /**
@@ -205,23 +205,24 @@ export class Registry {
     const tools = this.toolRepository.getAll();
     const prompts = this.promptRepository.getAll();
 
-    console.log("\n=== MCP Registry Initialization Complete ===");
+    console.error("\n=== MCP Registry Initialization Complete ===");
 
-    console.log("\n📋 Registered Components:");
-    console.table([
-      ...tools.map((tool) => ({
-        type: "Tool",
-        name: tool.getName(),
-        description: tool.getDescription(),
-      })),
-      ...prompts.map((prompt) => ({
-        type: "Prompt",
-        name: prompt.getName(),
-        description: prompt.getDescription(),
-      })),
-    ]);
+    console.error("\n📋 Registered Components:");
+    // Comment out console.table as it outputs to stdout
+    // console.table([
+    //   ...tools.map((tool) => ({
+    //     type: "Tool",
+    //     name: tool.getName(),
+    //     description: tool.getDescription(),
+    //   })),
+    //   ...prompts.map((prompt) => ({
+    //     type: "Prompt",
+    //     name: prompt.getName(),
+    //     description: prompt.getDescription(),
+    //   })),
+    // ]);
 
-    console.log(
+    console.error(
       `\n✅ MCP Server ready with ${tools.length} tools and ${prompts.length} prompts\n`,
     );
   }

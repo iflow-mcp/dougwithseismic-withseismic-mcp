@@ -141,11 +141,11 @@ export class PromptRepository<TArgs = unknown> extends BaseRepository<
    */
   public registerWithServer(server: Server): void {
     this.server = server;
-    console.log("💭 Registering prompt handlers with server");
+    console.error("💭 Registering prompt handlers with server");
 
     // Register prompt list handler
     server.setRequestHandler(ListPromptsRequestSchema, async () => {
-      console.log("📋 Handling ListPrompts request");
+      console.error("📋 Handling ListPrompts request");
       return {
         prompts: this.getAllDefinitionsWithJsonSchemas(),
       };
@@ -154,7 +154,7 @@ export class PromptRepository<TArgs = unknown> extends BaseRepository<
     // Register prompt messages handler
     server.setRequestHandler(GetPromptRequestSchema, async (request) => {
       const { name, arguments: args } = request.params;
-      console.log(`💬 Handling prompt request: ${name}`, args);
+      console.error(`💬 Handling prompt request: ${name}`, args);
 
       try {
         const prompt = this.get(name);
@@ -168,7 +168,7 @@ export class PromptRepository<TArgs = unknown> extends BaseRepository<
         }
 
         const messages = await prompt.generateMessages(args);
-        console.log(`✅ Prompt ${name} generated messages successfully`);
+        console.error(`✅ Prompt ${name} generated messages successfully`);
 
         return { messages };
       } catch (error) {

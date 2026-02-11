@@ -135,7 +135,7 @@ export class ToolRepository<
    */
   public registerWithServer(server: Server): void {
     this.server = server;
-    console.log("🔧 Registering tool handlers with server");
+    console.error("🔧 Registering tool handlers with server");
 
     // Register tool list handler
     server.setRequestHandler(ListToolsRequestSchema, async () => {

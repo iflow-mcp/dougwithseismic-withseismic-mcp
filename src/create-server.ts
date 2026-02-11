@@ -11,7 +11,7 @@ export const createServer = () => {
     return registry.getServer()!;
   }
 
-  console.log("🚀 Creating MCP server");
+  console.error("🚀 Creating MCP server");
 
   const server = new Server(
     {
@@ -31,6 +31,6 @@ export const createServer = () => {
   // Initialize the existing registry instance with the server
   registry.initialize({ server });
 
-  console.log("✅ MCP Server created successfully");
+  console.error("✅ MCP Server created successfully");
   return server;
 };
